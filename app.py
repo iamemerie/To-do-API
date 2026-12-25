@@ -1,8 +1,11 @@
 from flask import Flask, jsonify
+
+from auth import auth_bp
 from db import init_db
 from routes import tasks_bp
 
 app = Flask(__name__)
+app.register_blueprint(auth_bp)
 app.register_blueprint(tasks_bp)
 
 
